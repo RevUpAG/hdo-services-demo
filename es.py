@@ -17,6 +17,7 @@ FIX = {
     '<h1>Get <em class="rot" id="rot"><span>ants</span></em> out. Keep them out.</h1>': '<h1><em class="rot" id="rot"><span>Hormigas</span></em> fuera.<br>Y que no vuelvan.</h1>',
     # proposal: Spanish share card, and plan lines whose word order changes
     'hdo-services-demo/p/img/share.jpg': 'hdo-services-demo/p/img/share-es.jpg',
+    'src="p/img/after-v2.jpg"': 'src="p/img/after-es.jpg"',
     **li('Google Ads', 'setup and management', 'configuración y gestión'),
     **li('Google Business Profile', 'management (Google Maps)', 'gestión de su perfil en Google Maps'),
     **li('SEO', 'for Google search', 'para la búsqueda de Google'),
