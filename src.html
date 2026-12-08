@@ -80,14 +80,16 @@ button,input,textarea{font:inherit;color:inherit}
 .logo{display:flex;align-items:center;margin-right:auto;text-decoration:none}
 .logo img{width:auto;height:50px}
 .logo span{margin-left:12px;padding-left:12px;border-left:1px solid #ccd2e7;font-family:var(--disp);font-size:13px;font-weight:800;letter-spacing:.23em;color:#263e83;white-space:nowrap}
-@media(max-width:379px){.hdr .logo span{display:none}}
-@media(min-width:900px) and (max-width:1199px){.hdr .logo span{display:none}.nav{gap:20px}.hcall{width:48px;padding:0;justify-content:center}.hcall span{display:none}}
+@media(max-width:459px){.hdr .logo span{display:none}}
+@media(min-width:900px) and (max-width:1279px){.hdr .logo span{display:none}.nav{gap:20px}.hcall{width:48px;padding:0;justify-content:center}.hcall span{display:none}}
 .end .logo span{display:none}
-.nav{display:flex;align-items:center;gap:28px}
+.nav{display:flex;align-items:center;gap:22px}
 .nav a{font-weight:600;font-size:16px;text-decoration:none;white-space:nowrap}
 .nav a:hover{text-decoration:underline;text-decoration-color:var(--magenta);text-decoration-thickness:3px;text-underline-offset:8px}
 .hcall{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 18px;border-radius:999px;background:var(--ink);color:#fff;font-weight:700;font-size:16px;text-decoration:none;white-space:nowrap}
 .hcall svg{color:#7fd0ff}
+.lang{display:grid;place-items:center;flex:none;width:48px;height:48px;border-radius:50%;box-shadow:inset 0 0 0 1.5px #ccd2e7;color:var(--ink);font-family:var(--disp);font-weight:800;font-size:15px;letter-spacing:.04em;text-decoration:none}
+.lang:hover{box-shadow:inset 0 0 0 2px var(--violet);color:var(--violet)}
 .burger{display:none;width:48px;height:48px;border:0;border-radius:50%;background:var(--soft);cursor:pointer}
 .burger span{display:block;width:20px;height:2px;margin:5px auto;background:var(--ink);border-radius:2px;transition:transform .3s,opacity .3s}
 .burger[aria-expanded=true] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
@@ -345,6 +347,7 @@ form .btn{width:100%;margin-top:16px;min-height:64px;font-size:19px}
     <nav class="nav" id="nav" aria-label="Main">
       <a href="#services">Services</a><a href="#inspect">Inspection</a><a href="#tips">Prevention tips</a><a href="#how">How it works</a><a href="#quote">Request service</a>
     </nav>
+    <a class="lang" href="es/" hreflang="es" lang="es" aria-label="Ver en español">ES</a>
     <a class="hcall" href="tel:+19546874520" aria-label="Call (954) 687-4520"><svg class="ic" aria-hidden="true"><use href="#ph"/></svg><span>(954) 687-4520</span></a>
     <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu"><span></span><span></span><span></span></button>
   </div>
@@ -529,10 +532,11 @@ form .btn{width:100%;margin-top:16px;min-height:64px;font-size:19px}
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const still = matchMedia('(prefers-reduced-motion:reduce)').matches, TEL = '+19546874520';
 const touch = matchMedia('(pointer:coarse)').matches;
+const SP = document.documentElement.lang === 'es', T = (en, es) => SP ? es : en;
 
 /* ---- Hero: photos cross-fade, the pest in the headline changes ---- */
 (() => {
-  const imgs = $$('#slides img'), bars = $$('.real i b'), rot = $('#rot'), words = ['ants', 'roaches', 'rodents'];
+  const imgs = $$('#slides img'), bars = $$('.real i b'), rot = $('#rot'), words = T(['ants', 'roaches', 'rodents'], ['Hormigas', 'Cucarachas', 'Ratas']);
   let i = 0, w = 0, t = 0;
   function go() {
     w = (w + 1) % words.length; rot.innerHTML = '<span class="in">' + words[w] + '</span>';
@@ -554,9 +558,9 @@ new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { $('#cards').clas
   const sec = $('#inspect'), stage = $('#stage'), scene = $('#scene'), night = $('#night'), pins = $$('.pin'), items = $$('#found li');
   let raf = 0, on = false;
   const at = p => { const s = scene.getBoundingClientRect(), g = stage.getBoundingClientRect(); return [s.left - g.left + parseFloat(p.style.getPropertyValue('--px')) / 100 * s.width, s.top - g.top + parseFloat(p.style.getPropertyValue('--py')) / 100 * s.height]; };
-  const light = n => { pins.forEach((p, k) => p.classList.toggle('on', k < n)); items.forEach((l, k) => l.classList.toggle('on', k < n)); $('#count').textContent = n + ' of 4 found'; };
-  function reset() { cancelAnimationFrame(raf); sec.classList.remove('done'); $('#tag').textContent = 'Inspecting…'; light(0); night.style.setProperty('--x', '-200px'); }
-  function finish() { light(4); sec.classList.add('done'); $('#tag').textContent = '4 entry points found'; }
+  const light = n => { pins.forEach((p, k) => p.classList.toggle('on', k < n)); items.forEach((l, k) => l.classList.toggle('on', k < n)); $('#count').textContent = T(n + ' of 4 found', n + ' de 4 encontrados'); };
+  function reset() { cancelAnimationFrame(raf); sec.classList.remove('done'); $('#tag').textContent = T('Inspecting…', 'Inspeccionando…'); light(0); night.style.setProperty('--x', '-200px'); }
+  function finish() { light(4); sec.classList.add('done'); $('#tag').textContent = T('4 entry points found', '4 entradas encontradas'); }
   function play() {
     reset(); if (still) return finish();
     const r = Math.max(90, stage.clientWidth * .16); night.style.setProperty('--r', r + 'px');
@@ -598,18 +602,21 @@ $$('.flow').forEach(el => {
 /* ---- Request form: the message builds as you type, then opens as a text.
         ponytail: SMS + copy only; connect HDO's email or CRM before launch (no email published). ---- */
 const form = $('#form');
+const ES_SVC = { Ants: 'Hormigas', Roaches: 'Cucarachas', Rodents: 'Roedores', Mosquitoes: 'Mosquitos', 'Bed bugs': 'Chinches', Other: 'Otra', 'Not sure': 'No estoy seguro', Home: 'Casa', Business: 'Negocio' };
 function text() {
   const d = new FormData(form), v = k => (d.get(k) || '').trim(), svc = d.getAll('svc');
-  return ['Hi HDO, I need pest control.', svc[0] && 'Problem: ' + svc.join(', '), 'Property: ' + v('kind'), v('name') && 'Name: ' + v('name'), v('town') && 'Where: ' + v('town'), v('phone') && 'Phone: ' + v('phone'), v('more') && 'Details: ' + v('more')].filter(Boolean).join('\n');
+  const L = T({ hi: 'Hi HDO, I need pest control.', p: 'Problem: ', k: 'Property: ', n: 'Name: ', w: 'Where: ', ph: 'Phone: ', d: 'Details: ' }, { hi: 'Hola HDO, necesito control de plagas.', p: 'Problema: ', k: 'Propiedad: ', n: 'Nombre: ', w: 'Dónde: ', ph: 'Teléfono: ', d: 'Detalles: ' });
+  const nm = x => SP ? (ES_SVC[x] || x) : x;
+  return [L.hi, svc[0] && L.p + svc.map(nm).join(', '), L.k + nm(v('kind')), v('name') && L.n + v('name'), v('town') && L.w + v('town'), v('phone') && L.ph + v('phone'), v('more') && L.d + v('more')].filter(Boolean).join('\n');
 }
 const say = () => { $('#bubble').textContent = text(); };
 function bad(id, m) { $('#e-' + id).textContent = m; const el = $('#' + id); if (el) el.setAttribute('aria-invalid', !!m); return !!m; }
 function check() {
   const d = new FormData(form), errs = [];
-  if (bad('svc', d.getAll('svc').length ? '' : 'Pick at least one (or "Not sure").')) errs.push($('[name=svc]'));
-  if (bad('name', d.get('name').trim() ? '' : 'Add your name.')) errs.push($('#name'));
-  if (bad('town', d.get('town').trim() ? '' : 'Add your city or ZIP.')) errs.push($('#town'));
-  if (bad('phone', d.get('phone').replace(/\D/g, '').length >= 10 ? '' : 'Add a phone number so HDO can call you back.')) errs.push($('#phone'));
+  if (bad('svc', d.getAll('svc').length ? '' : T('Pick at least one (or "Not sure").', 'Elige al menos una (o "No estoy seguro").'))) errs.push($('[name=svc]'));
+  if (bad('name', d.get('name').trim() ? '' : T('Add your name.', 'Escribe tu nombre.'))) errs.push($('#name'));
+  if (bad('town', d.get('town').trim() ? '' : T('Add your city or ZIP.', 'Escribe tu ciudad o código postal.'))) errs.push($('#town'));
+  if (bad('phone', d.get('phone').replace(/\D/g, '').length >= 10 ? '' : T('Add a phone number so HDO can call you back.', 'Escribe un teléfono para que HDO te llame.'))) errs.push($('#phone'));
   if (errs[0]) { errs[0].focus({ preventScroll: true }); errs[0].closest('fieldset,div').scrollIntoView({ block: 'center' }); }
   return !errs.length;
 }
@@ -618,7 +625,7 @@ form.addEventListener('submit', e => {
   e.preventDefault(); $('#ok').textContent = '';
   if (!check()) return;
   location.href = 'sms:' + TEL + '?&body=' + encodeURIComponent(text());
-  $('#ok').textContent = touch ? 'Your messages app is open. Add a photo if you can and press send.' : 'If nothing opened, call (954) 687-4520 or copy the message.';
+  $('#ok').textContent = touch ? T('Your messages app is open. Add a photo if you can and press send.', 'Se abrió tu app de mensajes. Agrega una foto si puedes y envíalo.') : T('If nothing opened, call (954) 687-4520 or copy the message.', 'Si no se abrió nada, llama al (954) 687-4520 o copia el mensaje.');
 });
 $('#copy').addEventListener('click', async e => {
   const b = e.currentTarget; let ok = false;
@@ -626,8 +633,8 @@ $('#copy').addEventListener('click', async e => {
     const a = document.createElement('textarea'); a.value = text(); a.readOnly = true; a.style.cssText = 'position:fixed;top:0;opacity:0';
     document.body.append(a); a.select(); try { ok = document.execCommand('copy'); } catch {} a.remove();
   }
-  b.textContent = ok ? 'Copied' : 'Couldn’t copy. Please call instead.';
-  setTimeout(() => b.textContent = 'Copy the message', 2600);
+  b.textContent = ok ? T('Copied', 'Copiado') : T('Couldn’t copy. Please call instead.', 'No se pudo copiar. Mejor llama.');
+  setTimeout(() => b.textContent = T('Copy the message', 'Copiar el mensaje'), 2600);
 });
 $$('[data-svc]').forEach(a => a.addEventListener('click', () => { const c = $$('[name=svc]').find(i => i.value === a.dataset.svc); c.checked = true; bad('svc', ''); say(); }));
 say();
@@ -641,8 +648,9 @@ document.addEventListener('click', e => { if (!e.target.closest('.hdr')) toggle(
 
 /* ---- Floating "Call HDO": the line follows the section on screen. On a computer it opens the form. ---- */
 const fab = $('#fab'), fabt = $('#fabt'), vis = new Map(), small = matchMedia('(max-width:1100px)'), wide = matchMedia('(min-width:1400px)');
-const SAY = { top: 'Seeing pests? Call us', services: 'Tell us what you see', inspect: 'Book an inspection', reviews: 'Ready when you are', tips: 'Still seeing them?', how: 'Start with a call' };
-if (!touch) { fab.href = '#quote'; fab.setAttribute('aria-label', 'Request service from HDO'); $('#fabs').textContent = 'Request service'; }
+const SAY = T({ top: 'Seeing pests? Call us', services: 'Tell us what you see', inspect: 'Book an inspection', reviews: 'Ready when you are', tips: 'Still seeing them?', how: 'Start with a call' },
+  { top: '¿Ves plagas? Llámanos', services: 'Cuéntanos qué ves', inspect: 'Pide una inspección', reviews: 'Cuando quieras', tips: '¿Siguen apareciendo?', how: 'Empieza con una llamada' });
+if (!touch) { fab.href = '#quote'; fab.setAttribute('aria-label', T('Request service from HDO', 'Pedir servicio a HDO')); $('#fabs').textContent = T('Request service', 'Pedir servicio'); }
 let here = 'top', armed = false, idle = 0, shut = 0, typed = 0, over = false;
 const hero = () => vis.get($('.cta'));
 const fabSet = () => { const on = armed && !vis.get(form) && !(small.matches && hero()); fab.classList.toggle('on', on); if (!on) close(); };
